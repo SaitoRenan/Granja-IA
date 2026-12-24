@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" />
+    <ProjectReference Include="../Granja.Dominio/Granja.Dominio.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- O teste de paridade manda janelas prontas direto para a rede, sem passar pelo histórico. -->
+    <InternalsVisibleTo Include="Granja.Testes.Inteligencia" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Granja.Api/Granja.Api.csproj" />
+    <Project Path="src/Granja.Copiloto/Granja.Copiloto.csproj" />
+    <Project Path="src/Granja.Dominio/Granja.Dominio.csproj" />
+    <Project Path="src/Granja.Gerador/Granja.Gerador.csproj" />
+    <Project Path="src/Granja.Inteligencia/Granja.Inteligencia.csproj" />
+    <Project Path="src/Granja.Mcp/Granja.Mcp.csproj" />
+    <Project Path="src/Granja.Simulador/Granja.Simulador.csproj" />
+  </Folder>
+  <Folder Name="/testes/">
+    <Project Path="testes/Granja.Testes.Dominio/Granja.Testes.Dominio.csproj" />
+    <Project Path="testes/Granja.Testes.Api/Granja.Testes.Api.csproj" />
+    <Project Path="testes/Granja.Testes.Copiloto/Granja.Testes.Copiloto.csproj" />
+    <Project Path="testes/Granja.Testes.Inteligencia/Granja.Testes.Inteligencia.csproj" />
+    <Project Path="testes/Granja.Testes.Simulador/Granja.Testes.Simulador.csproj" />
+  </Folder>
+</Solution>

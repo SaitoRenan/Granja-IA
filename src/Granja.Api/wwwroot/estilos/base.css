@@ -1,0 +1,136 @@
+/* Cores, letra e o esqueleto da página.
+   As cores saem da granja: o verde-cinza da bandeja de ovos, a casca marrom clara, o azul da cortina
+   do galinheiro. O vermelho aparece só quando um galinheiro precisa de atenção. */
+
+@font-face {
+  font-family: Asap;
+  src: url("../fontes/asap.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --fundo: light-dark(#f4f7f5, #0f211d);
+  --folha: light-dark(#ffffff, #17302a);
+  --terreiro: light-dark(#cfddd5, #1b3b34);
+  --telhado: light-dark(#fbfdfb, #28493f);
+  --tinta: light-dark(#123a33, #e9f2ed);
+  --tinta-fraca: light-dark(#49635b, #a9c1b8);
+  --linha: light-dark(#d3dfd9, #2c4c44);
+  --topo: light-dark(#123a33, #0a1815);
+  --sobre-topo: #e9f2ed;
+  --casca: #f3c9a9;
+
+  /* Botão cheio: tinta no claro, casca no escuro. */
+  --cheio: light-dark(#123a33, #f3c9a9);
+  --sobre-cheio: light-dark(#ffffff, #14231f);
+
+  --perigo: light-dark(#c4173b, #ff8a9e);
+  --sobre-perigo: light-dark(#ffffff, #2b0a12);
+  --perigo-texto: light-dark(#b01234, #ff9aac);
+  --perigo-fundo: light-dark(#fbe7eb, #43202a);
+  --olho: light-dark(#8a5200, #f0b45c);
+  --bem: light-dark(#1b6e45, #7fd3a4);
+
+  /* Séries dos gráficos, conferidas para daltonismo e contraste nos dois temas. */
+  --dado: light-dark(#1f5fbf, #5b97ea);
+  --dado-regras: light-dark(#b4632b, #c97a3e);
+  --dado-neutro: light-dark(#7d938b, #7f978e);
+  --dado-guia: light-dark(#dbe5e0, #2a463f);
+
+  --cantos: 10px;
+  --rodape: 0px;
+}
+:root[data-tema="claro"] { color-scheme: light; }
+:root[data-tema="escuro"] { color-scheme: dark; }
+
+*, ::before, ::after { box-sizing: border-box; min-width: 0; }
+
+html { scroll-padding: 84px 0 calc(var(--rodape) + 16px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font: 400 1rem/1.5 Asap, system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1 { font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.6rem); font-weight: 720; font-stretch: 106%; line-height: 1.08; letter-spacing: -0.012em; text-wrap: balance; }
+h2 { font-size: 1.3rem; font-weight: 680; line-height: 1.2; text-wrap: balance; }
+h3 { font-size: 1.06rem; font-weight: 660; line-height: 1.3; }
+h4 { font-size: 1rem; font-weight: 640; line-height: 1.3; }
+h1:focus, main:focus { outline: none; }
+p { max-width: 68ch; text-wrap: pretty; }
+b { font-weight: 660; }
+small, .miudo { font-size: 0.875rem; color: var(--tinta-fraca); }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--dado); outline-offset: 2px; border-radius: 4px; }
+[hidden] { display: none !important; }
+
+.so-leitor {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.pular { position: fixed; z-index: 9; top: 8px; left: 8px; padding: 12px 18px; background: var(--casca); color: #14231f; border-radius: var(--cantos); }
+.pular:not(:focus) { clip-path: inset(50%); }
+
+.icone { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.25em; }
+
+/* ---------- Topo ---------- */
+.topo {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px max(16px, calc((100vw - 1320px) / 2));
+  background: var(--topo); color: var(--sobre-topo);
+}
+.topo :focus-visible { outline-color: var(--casca); }
+.marca { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-right: auto; font-size: 1.3rem; font-weight: 740; font-stretch: 108%; text-decoration: none; white-space: nowrap; }
+.marca img { width: 26px; height: 31px; }
+.menu a { display: flex; align-items: center; gap: 7px; min-height: 48px; text-decoration: none; font-weight: 560; }
+.botao-topo { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 44px; min-height: 44px; padding: 0 10px; background: none; border: 0; border-radius: var(--cantos); font-weight: 560; }
+.botao-topo:hover { background: rgb(255 255 255 / 0.1); }
+.situacao { display: flex; align-items: center; gap: 7px; font-size: 0.875rem; white-space: nowrap; }
+.situacao[data-situacao]::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; border: 2px solid currentColor; }
+.situacao[data-situacao="ao-vivo"]::before { background: #7fd3a4; border-color: #7fd3a4; }
+.situacao[data-situacao="sem-conexao"] { font-weight: 660; color: var(--casca); }
+.faixa { max-width: none; padding: 7px 16px; background: var(--terreiro); font-size: 0.875rem; text-align: center; }
+
+main { display: block; max-width: 1352px; margin: 0 auto; padding: 24px 16px calc(var(--rodape) + 48px); min-height: 70vh; }
+main[aria-busy="true"] > :not(.carregando) { opacity: 0.6; }
+
+@media (max-width: 899px) {
+  :root { --rodape: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  .menu {
+    position: fixed; z-index: 5; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 0 4px env(safe-area-inset-bottom, 0px); background: var(--topo); border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .menu a { flex-direction: column; justify-content: center; gap: 3px; min-height: 61px; font-size: 0.8125rem; border-radius: 0; }
+  .menu .icone { width: 23px; height: 23px; }
+  .menu a[aria-current] { color: var(--casca); }
+  .menu :focus-visible { outline-offset: -3px; }
+}
+@media (max-width: 480px) {
+  .situacao { font-size: 0; gap: 0; }
+  .situacao[data-situacao="sem-conexao"] { font-size: 0.875rem; gap: 7px; }
+  .topo { gap: 2px; padding-right: 8px; }
+}
+@media (min-width: 900px) {
+  main { padding: 34px 28px 72px; }
+  .marca { margin-right: 18px; }
+  .menu { display: flex; gap: 4px; margin-right: auto; }
+  .menu a { padding: 0 13px; border-radius: var(--cantos); }
+  .menu a:hover { background: rgb(255 255 255 / 0.1); }
+  .menu a[aria-current] { background: var(--casca); color: #14231f; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

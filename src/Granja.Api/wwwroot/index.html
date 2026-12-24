@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Granja IA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Uma rede neural que olha 28 dias de cada galinheiro e avisa antes que a produção caia. Demonstração com dados simulados.">
+  <meta name="theme-color" content="#123a33">
+  <link rel="icon" href="icones/marca.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/asap.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilos/base.css">
+  <link rel="stylesheet" href="estilos/partes.css">
+  <link rel="stylesheet" href="estilos/telas.css">
+  <script src="js/tema.js"></script>
+  <script type="module" src="js/inicio.js"></script>
+</head>
+<body>
+  <a class="pular" href="#tela">Pular para o conteúdo</a>
+  <header class="topo">
+    <a class="marca" href="#/">
+      <img src="icones/marca.svg" alt="" width="30" height="36">
+      <span>Granja IA</span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#/" data-aba="hoje">Hoje</a>
+      <a href="#/alertas" data-aba="alertas">Alertas</a>
+      <a href="#/desafio" data-aba="desafio">Desafio</a>
+      <a href="#/numeros" data-aba="numeros">Números</a>
+      <a href="#/copiloto" data-aba="copiloto">Copiloto</a>
+    </nav>
+    <p id="situacao" class="situacao" role="status"></p>
+    <button id="tema" class="botao-topo so-icone" type="button"></button>
+    <div id="conta"></div>
+  </header>
+  <p class="faixa">Granja de demonstração, com dados inventados. <a href="#/numeros">Como isso foi medido</a></p>
+  <main id="tela" tabindex="-1">
+    <noscript><p>Este painel precisa de JavaScript para mostrar a granja.</p></noscript>
+  </main>
+</body>
+</html>

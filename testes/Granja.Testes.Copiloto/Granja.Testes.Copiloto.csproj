@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <!-- O Main é nosso (Programa.cs), para o comando "avaliar" existir sem criar mais um projeto. -->
+    <GenerateProgramFile>false</GenerateProgramFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="ModelContextProtocol" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <ProjectReference Include="../../src/Granja.Copiloto/Granja.Copiloto.csproj" />
+    <!-- Traz o programa do MCP para a pasta de saída, e o teste liga ele de verdade. -->
+    <ProjectReference Include="../../src/Granja.Mcp/Granja.Mcp.csproj" />
+    <Content Include="avaliacao/casos.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

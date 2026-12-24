@@ -1,0 +1,13 @@
+{
+  "name": "granja-ia-painel-testes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "servidor": "node servidor-falso.mjs",
+    "test": "node --test contas.test.mjs formatos.test.mjs resultados.test.mjs tempo-real.test.mjs sse.test.mjs organizar-texto.test.mjs seguranca.test.mjs",
+    "caminhos": "node --test --test-force-exit caminhos.navegador.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

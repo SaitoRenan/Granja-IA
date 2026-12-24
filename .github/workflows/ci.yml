@@ -1,0 +1,67 @@
+# A cada push: compila, testa o C# em dois bancos, testa o treino e o painel, e confere a imagem Docker.
+name: Testes
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  csharp:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: teste
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pteste"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build Granja.slnx
+      - run: dotnet test Granja.slnx --no-build --logger "console;verbosity=normal"
+        env:
+          TESTE_MYSQL: Server=127.0.0.1;Port=3306;User=root;Password=teste
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: ia/requirements.txt
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: pip install -r ia/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pytest ia
+      - run: node --test ia/testes/regras.test.js
+
+  painel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node --test "testes/painel/**/*.test.*js"
+
+  imagem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t granja-ia .
+      - name: Liga a imagem e vê se o site abre
+        run: |
+          docker run -d --name granja -p 9000:8080 granja-ia
+          for i in $(seq 30); do curl -sf localhost:9000/saude && break; sleep 2; done
+          curl -sf localhost:9000/ | grep -q "<title>" && curl -sf localhost:9000/api/granja > /dev/null || { docker logs granja; exit 1; }

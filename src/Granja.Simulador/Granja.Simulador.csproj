@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Granja.Dominio/Granja.Dominio.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Os testes conferem o que aconteceu de verdade no galinheiro, que quem usa a simulação não vê. -->
+    <InternalsVisibleTo Include="Granja.Testes.Simulador" />
+  </ItemGroup>
+</Project>

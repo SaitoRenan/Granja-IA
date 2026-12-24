@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Anthropic" />
+    <!-- Versão aqui, e não no arquivo central: lá ela valeria para o Granja.Mcp também, e o pacote do MCP pede a 11. -->
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" VersionOverride="10.0.16" />
+    <ProjectReference Include="../Granja.Dominio/Granja.Dominio.csproj" />
+    <InternalsVisibleTo Include="Granja.Testes.Copiloto" />
+  </ItemGroup>
+</Project>

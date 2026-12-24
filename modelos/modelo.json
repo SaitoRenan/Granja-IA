@@ -1,0 +1,496 @@
+{
+  "versao": "2026.12.24",
+  "treinadoEm": "2026-12-24T21:32:47Z",
+  "dias": 28,
+  "horizonte": 7,
+  "canais": [
+    "ovos",
+    "sujos",
+    "mortas",
+    "racao_kg",
+    "agua_l",
+    "tmax",
+    "tmin",
+    "aves_vivas",
+    "semana",
+    "esperado"
+  ],
+  "classes": [
+    "normal",
+    "agua",
+    "calor",
+    "doenca",
+    "racao",
+    "luz",
+    "acaro"
+  ],
+  "limiar": 0.1575,
+  "metricas": {
+    "dados": "simulados",
+    "deteccao": [
+      {
+        "conjunto": "teste",
+        "sistema": "regras",
+        "incidentes": 536,
+        "detectados": 503,
+        "recall": 0.9384328358208955,
+        "recallIc": [
+          0.9157876753386883,
+          0.9584739307413725
+        ],
+        "atrasoMediano": 0.0,
+        "episodiosFalsosPor100Dias": 4.030209864991312,
+        "causaCerta": 0.4393638170974155
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "rede",
+        "incidentes": 536,
+        "detectados": 493,
+        "recall": 0.9197761194029851,
+        "recallIc": [
+          0.9003975041861539,
+          0.938815391281621
+        ],
+        "atrasoMediano": 1.0,
+        "episodiosFalsosPor100Dias": 2.354854520340418,
+        "causaCerta": 0.6470588235294118
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "rede, limiar baixo",
+        "incidentes": 536,
+        "detectados": 516,
+        "recall": 0.9626865671641791,
+        "recallIc": [
+          0.945353386947108,
+          0.977780847145488
+        ],
+        "atrasoMediano": 1.0,
+        "episodiosFalsosPor100Dias": 4.079222920286949,
+        "causaCerta": 0.5542635658914729
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "regras",
+        "incidentes": 451,
+        "detectados": 418,
+        "recall": 0.926829268292683,
+        "recallIc": [
+          0.88941149362971,
+          0.9594280139327872
+        ],
+        "atrasoMediano": 0.0,
+        "episodiosFalsosPor100Dias": 3.925873880203759,
+        "causaCerta": 0.2607655502392344
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "rede",
+        "incidentes": 451,
+        "detectados": 348,
+        "recall": 0.7716186252771619,
+        "recallIc": [
+          0.7114371460121826,
+          0.8244455782312925
+        ],
+        "atrasoMediano": 2.0,
+        "episodiosFalsosPor100Dias": 3.370367117512735,
+        "causaCerta": 0.49712643678160917
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "rede, limiar baixo",
+        "incidentes": 451,
+        "detectados": 400,
+        "recall": 0.8869179600886918,
+        "recallIc": [
+          0.8536021862823923,
+          0.9171483622350675
+        ],
+        "atrasoMediano": 1.0,
+        "episodiosFalsosPor100Dias": 4.463815211663446,
+        "causaCerta": 0.4275
+      }
+    ],
+    "regrasVariantes": [
+      {
+        "conjunto": "teste",
+        "sistema": "regras sem calor",
+        "incidentes": 536,
+        "detectados": 484,
+        "recall": 0.9029850746268657,
+        "recallIc": [
+          0.8772189975318563,
+          0.927536231884058
+        ],
+        "atrasoMediano": 1.0,
+        "episodiosFalsosPor100Dias": 3.577953036581562,
+        "causaCerta": null
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "regras sem guia",
+        "incidentes": 536,
+        "detectados": 470,
+        "recall": 0.8768656716417911,
+        "recallIc": [
+          0.8409496011301313,
+          0.9052636372351645
+        ],
+        "atrasoMediano": 1.0,
+        "episodiosFalsosPor100Dias": 3.6247382257273983,
+        "causaCerta": null
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "regras sem calor e guia",
+        "incidentes": 536,
+        "detectados": 427,
+        "recall": 0.7966417910447762,
+        "recallIc": [
+          0.7564075630252101,
+          0.8360065747847375
+        ],
+        "atrasoMediano": 1.0,
+        "episodiosFalsosPor100Dias": 2.5954640645190037,
+        "causaCerta": null
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "regras sem calor",
+        "incidentes": 451,
+        "detectados": 359,
+        "recall": 0.7960088691796009,
+        "recallIc": [
+          0.7575701871657754,
+          0.8274430312665607
+        ],
+        "atrasoMediano": 2.0,
+        "episodiosFalsosPor100Dias": 3.9566133848585983,
+        "causaCerta": null
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "regras sem guia",
+        "incidentes": 451,
+        "detectados": 403,
+        "recall": 0.893569844789357,
+        "recallIc": [
+          0.8557598039215686,
+          0.9277122032146645
+        ],
+        "atrasoMediano": 1.0,
+        "episodiosFalsosPor100Dias": 4.560425083435798,
+        "causaCerta": null
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "regras sem calor e guia",
+        "incidentes": 451,
+        "detectados": 303,
+        "recall": 0.6718403547671841,
+        "recallIc": [
+          0.6372494553376906,
+          0.7047817047817048
+        ],
+        "atrasoMediano": 2.0,
+        "episodiosFalsosPor100Dias": 3.317670823818725,
+        "causaCerta": null
+      }
+    ],
+    "porCausa": [
+      {
+        "conjunto": "teste",
+        "sistema": "regras",
+        "causa": "agua",
+        "incidentes": 107,
+        "recall": 0.8691588785046729,
+        "atrasoMediano": 1.0
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "regras",
+        "causa": "calor",
+        "incidentes": 153,
+        "recall": 1.0,
+        "atrasoMediano": 0.0
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "regras",
+        "causa": "doenca",
+        "incidentes": 79,
+        "recall": 0.9620253164556962,
+        "atrasoMediano": 2.0
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "regras",
+        "causa": "racao",
+        "incidentes": 69,
+        "recall": 0.927536231884058,
+        "atrasoMediano": 2.0
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "regras",
+        "causa": "luz",
+        "incidentes": 64,
+        "recall": 0.875,
+        "atrasoMediano": 1.0
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "regras",
+        "causa": "acaro",
+        "incidentes": 64,
+        "recall": 0.953125,
+        "atrasoMediano": 4.0
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "rede",
+        "causa": "agua",
+        "incidentes": 107,
+        "recall": 0.8504672897196262,
+        "atrasoMediano": 1.0
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "rede",
+        "causa": "calor",
+        "incidentes": 153,
+        "recall": 0.9607843137254902,
+        "atrasoMediano": 0.0
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "rede",
+        "causa": "doenca",
+        "incidentes": 79,
+        "recall": 0.9746835443037974,
+        "atrasoMediano": 4.0
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "rede",
+        "causa": "racao",
+        "incidentes": 69,
+        "recall": 0.9420289855072463,
+        "atrasoMediano": 2.0
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "rede",
+        "causa": "luz",
+        "incidentes": 64,
+        "recall": 0.78125,
+        "atrasoMediano": 4.5
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "rede",
+        "causa": "acaro",
+        "incidentes": 64,
+        "recall": 0.984375,
+        "atrasoMediano": 10.0
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "regras",
+        "causa": "agua",
+        "incidentes": 91,
+        "recall": 0.8131868131868132,
+        "atrasoMediano": 1.0
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "regras",
+        "causa": "calor",
+        "incidentes": 83,
+        "recall": 1.0,
+        "atrasoMediano": 0.0
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "regras",
+        "causa": "doenca",
+        "incidentes": 68,
+        "recall": 0.9852941176470589,
+        "atrasoMediano": 1.0
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "regras",
+        "causa": "racao",
+        "incidentes": 71,
+        "recall": 0.9014084507042254,
+        "atrasoMediano": 1.0
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "regras",
+        "causa": "luz",
+        "incidentes": 77,
+        "recall": 0.922077922077922,
+        "atrasoMediano": 1.0
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "regras",
+        "causa": "acaro",
+        "incidentes": 61,
+        "recall": 0.9672131147540983,
+        "atrasoMediano": 1.0
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "rede",
+        "causa": "agua",
+        "incidentes": 91,
+        "recall": 0.6593406593406593,
+        "atrasoMediano": 1.0
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "rede",
+        "causa": "calor",
+        "incidentes": 83,
+        "recall": 1.0,
+        "atrasoMediano": 0.0
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "rede",
+        "causa": "doenca",
+        "incidentes": 68,
+        "recall": 0.9411764705882353,
+        "atrasoMediano": 5.5
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "rede",
+        "causa": "racao",
+        "incidentes": 71,
+        "recall": 0.6338028169014085,
+        "atrasoMediano": 3.0
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "rede",
+        "causa": "luz",
+        "incidentes": 77,
+        "recall": 0.5974025974025974,
+        "atrasoMediano": 4.0
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "rede",
+        "causa": "acaro",
+        "incidentes": 61,
+        "recall": 0.819672131147541,
+        "atrasoMediano": 8.0
+      }
+    ],
+    "previsao": [
+      {
+        "conjunto": "teste",
+        "sistema": "rede",
+        "mae": 1.9566707611083984,
+        "cobertura80": 0.8137703916309486
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "persistencia",
+        "mae": 2.524074110440619,
+        "cobertura80": 0.8037849922296613
+      },
+      {
+        "conjunto": "teste",
+        "sistema": "guia",
+        "mae": 2.5180500596068383,
+        "cobertura80": 0.8036821711119663
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "rede",
+        "mae": 2.3234362602233887,
+        "cobertura80": 0.7482214380182902
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "persistencia",
+        "mae": 2.741819533773035,
+        "cobertura80": 0.7530509781307392
+      },
+      {
+        "conjunto": "teste_alterado",
+        "sistema": "guia",
+        "mae": 2.7369577198874104,
+        "cobertura80": 0.753430195751509
+      }
+    ],
+    "confusao": {
+      "conjunto": "teste",
+      "classes": [
+        "agua",
+        "calor",
+        "doenca",
+        "racao",
+        "luz",
+        "acaro"
+      ],
+      "matriz": [
+        [
+          72,
+          3,
+          9,
+          2,
+          2,
+          3
+        ],
+        [
+          0,
+          137,
+          1,
+          0,
+          1,
+          8
+        ],
+        [
+          10,
+          7,
+          44,
+          2,
+          10,
+          4
+        ],
+        [
+          15,
+          0,
+          14,
+          8,
+          3,
+          25
+        ],
+        [
+          1,
+          1,
+          13,
+          1,
+          14,
+          20
+        ],
+        [
+          3,
+          6,
+          3,
+          1,
+          6,
+          44
+        ]
+      ]
+    }
+  }
+}

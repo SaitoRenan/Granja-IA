@@ -1,0 +1,15 @@
+bin/
+obj/
+artifacts/
+.idea/
+.vs/
+*.user
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+# O banco local e os dados de treino são gerados de novo por comando.
+*.db
+*.db-shm
+*.db-wal
+dados/
